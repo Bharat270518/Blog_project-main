@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title><%= blog.title %></title>
+    <style>
+      body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: #ffffff;
+      }
+
+      /* Cover Image */
+      .blog-hero {
+        width: 100%;
+        max-width: 900px;   /* limit width */
+        height: 400px;      /* fixed height */
+        object-fit: cover;
+        display: block;
+        margin: 0 auto;     /* center it */
+        border-radius: 12px;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.5);
+      }
+
+      /* Blog Container */
+      .blog-container {
+        background: #14213d;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.4);
+        margin-top: 2rem;
+      }
+
+      /* Author Box */
+      .author-box {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: #1e293b;
+        padding: 1rem;
+        border-radius: 12px;
+        margin-top: 2rem;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.5);
+        text-decoration: none;
+        color: #fff;
+        transition: transform 0.2s ease;
+      }
+      .author-box:hover {
+        transform: translateY(-3px);
+        background: #243447;
+      }
+      .author-box img {
+        border: 3px solid #ffffff;
+      }
+      .author-box small {
+        color: #ffffff !important; /* Publish date white */
+      }
+
+      /* Comment Card */
+      .comment-card {
+        background: #1e293b;
+        border-radius: 10px;
+        padding: 1rem;
+        color: #fff;
+      }
+      .comment-card small {
+        color: #d1d5db;
+      }
+    </style>
+</head>
+<body>
+    <%- include('./partials/nav') %>
+
+    <!-- Cover Image -->
+    <div class="w-100 text-center mt-3">
+      <img src="<%= blog.coverImageURL %>" alt="Blog Cover" class="blog-hero">
+    </div>
+
+    <!-- Blog Content -->
+    <div class="container blog-container">
+        <h1 class="mb-3"><%= blog.title %></h1>
+        <pre style="white-space: pre-wrap; font-size: 1.1rem; color: #e5e5e5;"><%= blog.body %></pre>
+    </div>
+
+    <!-- Author Info (below blog) -->
+    <div class="container">
+      <a href="/user/profile/<%= blog.createdBy._id %>" class="author-box text-decoration-none">
+        <img src="<%= blog.createdBy.profileImageURL %>" width="70px" class="rounded-circle" />
+        <div>
+          <h5 class="mb-1 text-white"><%= blog.createdBy.fullname %></h5>
+          <small>Published on <%= blog.createdAt ? blog.createdAt.toDateString() : "Unknown date" %></small>
+        </div>
+      </a>
+    </div>
+
+    <!-- Comments Section -->
+    <div class="container mt-5">
+        <h2>Comments (<%= comment.length %>)</h2>
+
+        <% if (locals.user) { %>
+          <form action="/blog/comment/<%= blog._id %>" method="post" class="mb-3">
+            <input type="text" class="form-control" name="content" placeholder="Enter your Comment">
+            <button type="submit" class="btn btn-primary mt-2">Add</button>
+          </form>
+        <% } %>
+
+        <div>
+          <% comment.forEach(comment => { %>
+            <div class="comment-card mb-3">
+              <div class="d-flex align-items-center mb-2">
+                <img src="<%= comment.createdBy.profileImageURL %>" width="50px" class="rounded-circle me-2" />
+                <strong><%= comment.createdBy.fullname %></strong>
+              </div>
+              <p><%= comment.content %></p>
+              <small><%= comment.createdAt ? comment.createdAt.toDateString() : "Unknown date" %></small>
+
+              <!-- Edit Option -->
+              <% if (locals.user && locals.user._id.toString() === comment.createdBy._id.toString()) { %>
+                <button class="btn btn-sm btn-primary mt-2" onclick="toggleEdit('<%= comment._id %>')">Edit</button>
+                <form id="editForm-<%= comment._id %>" action="/blog/comment/<%= comment._id %>/edit?_method=PUT" method="POST" class="d-none mt-2">
+                  <input type="text" name="content" value="<%= comment.content %>" class="form-control mb-2" required />
+                  <button type="submit" class="btn btn-sm btn-success">Save</button>
+                  <button type="button" class="btn btn-sm btn-secondary" onclick="toggleEdit('<%= comment._id %>')">Cancel</button>
+                </form>
+              <% } %>
+
+              <!-- Delete Option -->
+              <% if (locals.user && (locals.user._id.toString() === comment.createdBy._id.toString() || locals.user.role === "ADMIN")) { %>
+                <form action="/blog/comment/<%= comment._id %>/delete" method="POST" class="d-inline">
+                  <button type="submit" class="btn btn-sm btn-danger mt-2">Delete</button>
+                </form>
+              <% } %>
+            </div>
+          <% }) %>
+        </div>
+    </div>
+
+    <script>
+      function toggleEdit(commentId) {
+        const form = document.getElementById(`editForm-${commentId}`);
+        form.classList.toggle("d-none");
+      }
+    </script>
+
+    <%- include('./partials/footer') %>
+    <%- include('./partials/script') %>
+</body> 
+</html>

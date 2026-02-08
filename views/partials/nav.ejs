@@ -1,0 +1,62 @@
+<nav class="navbar navbar-expand-lg" style="background: linear-gradient(90deg, #0d1117, #1f2937);">
+  <div class="container-fluid">
+    <!-- Website Title -->
+    <a class="navbar-brand fw-bold text-white fs-3" href="/" id="siteTitle">🌐 MindCanvas</a>
+
+    <!-- Mobile Toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" 
+      aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Nav Items -->
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active text-white" aria-current="page" href="/">🏠 Home</a>
+        </li>
+
+        <% if (locals.user) { %>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="/blog/add-new">✍️ Upload Blogs</a>
+          </li>
+        <% } %>
+      </ul>
+
+      <!-- Right Side -->
+      <ul class="navbar-nav ms-auto">
+        <% if (locals.user) { %>
+          <!-- Profile Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle d-flex align-items-center text-white" href="#" role="button" data-bs-toggle="dropdown">
+              <img src="<%= locals.user.profileImageURL || '/default-avatar.png' %>" 
+                   alt="avatar" width="35" height="35" class="rounded-circle me-2 border border-light">
+              <span><%= locals.user.fullname %></span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li><a class="dropdown-item" href="/user/profile/<%= user._id %>">👤 My Profile</a></li>
+              <li><a class="dropdown-item text-danger" href="/user/logout">🚪 Logout</a></li>
+            </ul>
+          </li>
+        <% } else { %>
+          <li class="nav-item">
+            <a class="btn btn-outline-light rounded-pill px-3 me-2" href="/user/signup">✨ Create Account</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-primary rounded-pill px-3" href="/user/signin">🔑 Login</a>
+          </li>
+          <li class="nav-item ms-3">
+            <span class="nav-link text-white">👋 Welcome Guest</span>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Error Alert -->
+<% if (locals.error) { %>
+  <div class="container mt-4">
+    <div class="alert alert-danger shadow-sm" role="alert"><%= locals.error %></div>
+  </div>
+<% } %>

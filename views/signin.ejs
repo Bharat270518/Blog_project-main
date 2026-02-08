@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('./partials/head') %>
+  <title>Signin | MindCanvas</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .login-card {
+      max-width: 400px;
+      margin: auto;
+      margin-top: 80px;
+      padding: 2rem;
+      border-radius: 1rem;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: fadeInUp 0.6s ease-in-out;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .login-card h2 {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+      color: #343a40;
+    }
+    .form-control:focus {
+      border-color: #6f42c1;
+      box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.25);
+    }
+    .btn-primary {
+      background: #6f42c1;
+      border: none;
+      transition: 0.3s;
+    }
+    .btn-primary:hover {
+      background: #5a32a3;
+    }
+    .extra-links {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+    .extra-links a {
+      color: #6f42c1;
+      text-decoration: none;
+    }
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <%- include('./partials/nav') %>
+
+  <div class="container">
+    <div class="login-card">
+      <h2>Welcome Back</h2>
+      <form action="/user/signin" method="POST">
+        <div class="mb-3">
+          <label for="exampleInputEmail1" class="form-label">Email address</label>
+          <input type="email" class="form-control" id="exampleInputEmail1" name="email" placeholder="Enter your email" required>
+          <div id="emailHelp" class="form-text">We'll never share your email.</div>
+        </div>
+        <div class="mb-3">
+          <label for="exampleInputPassword1" class="form-label">Password</label>
+          <input type="password" class="form-control" id="exampleInputPassword1" name="password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Sign In</button>
+      </form>
+      <div class="extra-links">
+        Don’t have an account? <a href="/user/signup">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <%- include('./partials/footer') %>
+  <%- include('./partials/script') %>
+</body>
+</html>

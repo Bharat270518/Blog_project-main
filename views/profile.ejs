@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('./partials/head') %>
+  <title>My Profile - MindCanvas</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      background-attachment: fixed;
+      background-size: cover;
+      min-height: 100vh;
+      color: #f8f9fa;
+    }
+
+    .profile-card {
+      background: rgba(20, 33, 61, 0.9); /* same tone as card, slight transparency */
+      backdrop-filter: blur(8px);
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .profile-card img {
+      border-radius: 50%;
+      border: 3px solid #fff;
+      margin-bottom: 1rem;
+    }
+
+    .card {
+      background: #14213d;  /* dark navy card background */
+      color: #f8f9fa;
+      border: none;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .btn-custom {
+      border-radius: 20px;
+      padding: 6px 18px;
+    }
+  </style>
+</head>
+<body>
+  <%- include('./partials/nav') %>
+
+  <div class="container mt-5">
+    <!-- Profile Info -->
+    <div class="profile-card mx-auto col-md-6">
+      <img src="<%= user.profileImageURL %>" width="120" height="120" alt="Profile Image">
+      <h2 class="fw-bold mt-2"><%= user.fullname %></h2>
+      <p class="text-light">👤 Your Personal Space on MindCanvas</p>
+
+      <!-- Button -->
+      <button class="btn btn-primary btn-custom mt-3" type="button" data-bs-toggle="collapse" data-bs-target="#updateProfileSection" aria-expanded="false" aria-controls="updateProfileSection">
+        ⚙️ Update Profile
+      </button>
+
+      <!-- Hidden Update Forms -->
+      <div class="collapse mt-4" id="updateProfileSection">
+        
+        <!-- Update Fullname Form -->
+        <form action="/user/profile/<%= user._id %>/update" method="POST" class="mb-3">
+          <div class="input-group">
+            <input type="text" name="fullname" class="form-control" placeholder="New name">
+            <button type="submit" class="btn btn-success">Update Name</button>
+          </div>
+        </form>
+
+        <!-- Update Profile Image Form -->
+        <form action="/user/profile/<%= user._id %>/update" method="POST" enctype="multipart/form-data">
+          <div class="input-group">
+            <input type="file" name="profileImage" class="form-control" accept="image/*">
+            <button type="submit" class="btn btn-info">Update Image</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Blogs Section -->
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">📝 Blogs by <%= user.fullname %></h2>
+    <% if (blogs && blogs.length > 0) { %>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        <% blogs.forEach(blog => { %>
+          <div class="col">
+            <div class="card h-100 shadow-sm">
+              <img src="<%= blog.coverImageURL %>" class="card-img-top" alt="Blog Image" style="height: 180px; object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title text-truncate"><%= blog.title %></h5>
+                <small class="text-muted">Created: <%= blog.createdAt ? blog.createdAt.toDateString() : "Unknown date" %></small>
+                <div class="mt-auto">
+                  <a href="/blog/<%= blog._id %>" class="btn btn-sm btn-primary w-100 mt-2">View</a>
+                  <a href="/blog/<%= blog._id %>/edit" class="btn btn-sm btn-warning w-100 mt-2">Update</a>
+                  <form action="/blog/<%= blog._id %>?_method=DELETE" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-danger w-100 mt-2">Delete</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p class="text-center text-light">No blogs created yet.</p>
+    <% } %>
+  </div>
+
+  <%- include('./partials/footer') %>
+  <%- include('./partials/script') %>
+</body>
+</html>

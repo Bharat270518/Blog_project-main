@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>MindCanvas | Home</title>
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <%- include('./partials/nav') %>
+
+    <!-- Hero Section -->
+    <div class="bg-dark text-white py-5 text-center shadow-sm">
+        <div class="container">
+            <h1 class="fw-bold">Welcome to <span class="text-primary">MindCanvas</span></h1>
+            <p class="lead text-light">Where thoughts take shape into stories.</p>
+        </div>
+    </div>
+
+    <!-- Blog Section with background -->
+    <div class="py-5 bg-dark-custom">
+  <div class="container">
+    <h2 class="text-center mb-4 fw-bold text-white">Latest Blogs</h2>
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+      <% blogs.forEach(blog => { %>
+        <div class="col d-flex">
+          <div class="card flex-fill h-100 shadow-sm border-0 rounded-3">
+            <img src="<%= blog.coverImageURL %>" class="card-img-top" alt="Blog Cover"
+              style="height: 180px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title text-truncate"><%= blog.title %></h5>
+              <small class="text-muted mb-2">
+                Created: <%= blog.createdAt ? blog.createdAt.toDateString() : "Unknown date" %>
+              </small>
+              <div class="mt-auto">
+                <a href="/blog/<%= blog._id %>" class="btn btn-sm btn-primary w-100">View Blog</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</div>
+
+            <!-- Pagination -->
+            <!-- Pagination Section -->
+<div class="py-4" style="background: linear-gradient(90deg, #0d1117, #1f2937); margin-bottom:0;">
+  <nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center mb-0">
+      <% if (currentPage > 1) { %>
+        <li class="page-item">
+          <a class="page-link" href="/?page=<%= currentPage - 1 %>" aria-label="Previous">
+            <span aria-hidden="true">&laquo;</span>
+          </a>
+        </li>
+      <% } %>
+
+      <% for (let i = 1; i <= totalPages; i++) { %>
+        <li class="page-item <%= i === currentPage ? 'active' : '' %>">
+          <a class="page-link" href="/?page=<%= i %>"><%= i %></a>
+        </li>
+      <% } %>
+
+      <% if (currentPage < totalPages) { %>
+        <li class="page-item">
+          <a class="page-link" href="/?page=<%= currentPage + 1 %>" aria-label="Next">
+            <span aria-hidden="true">&raquo;</span>
+          </a>
+        </li>
+      <% } %>
+    </ul>
+  </nav>
+</div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <%- include('./partials/footer') %>
+    <%- include('./partials/script') %>
+
+   <style>
+
+     body {
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);  
+    background-attachment: fixed; /* stays fixed on scroll */
+    background-size: cover;
+    color: #f8f9fa; /* light text for contrast */
+  }
+/* Jellyfish-inspired dark background */
+.bg-dark-custom {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); 
+  /* Deep ocean gradient */
+  padding: 3rem 0;
+}
+
+
+.card {
+  background: #14213d;    /* soft pastel beige */
+  color: #1a1a1a;
+  border: none;
+  border-radius: 0.75rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 10px 25px rgba(255, 200, 150, 0.4); /* warm glow */
+}
+
+.card-title {
+  color: #f8f9fa; /* warm orange accent */
+}
+
+.card small {
+  color: #555;
+}
+
+  .page-link {
+  background-color: #1f2937;
+  color: #fff;
+  border: none;
+}
+.page-link:hover {
+  background-color: #374151;
+  color: #fff;
+}
+.page-item.active .page-link {
+  background-color: #2563eb; /* blue highlight */
+  border: none;
+}
+
+
+</style>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('./partials/head') %>
+  <title>Author - MindCanvas</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      background-attachment: fixed;
+      background-size: cover;
+      min-height: 100vh;
+      color: #f8f9fa;
+    }
+
+    .author-card {
+      background: rgba(20, 33, 61, 0.9);
+      backdrop-filter: blur(8px);
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .author-card img {
+      border-radius: 50%;
+      border: 3px solid #fff;
+      margin-bottom: 1rem;
+    }
+
+    .card {
+      background: #14213d;
+      color: #f8f9fa;
+      border: none;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-footer {
+      background: rgba(0, 0, 0, 0.2);
+      border-top: none;
+    }
+
+    .btn-custom {
+      border-radius: 20px;
+      padding: 6px 18px;
+    }
+  </style>
+</head>
+<body>
+  <%- include('./partials/nav') %>
+
+  <div class="container mt-5">
+    <!-- Author Profile -->
+    <div class="author-card mx-auto col-md-6">
+      <img src="<%= author.profileImageURL %>" alt="Profile Image" width="120" height="120">
+      <h2 class="fw-bold mt-2"><%= author.fullname %></h2>
+      <p class="text-light"><%= author.email %></p>
+      <p class="fst-italic">✍️ Meet the author behind these ideas</p>
+    </div>
+  </div>
+
+  <!-- Blogs Section -->
+  <div class="container mt-5">
+    <h3 class="text-center mb-4">📝 Blogs by <%= author.fullname %></h3>
+    <% if (blogs && blogs.length > 0) { %>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        <% blogs.forEach(blog => { %>
+          <div class="col">
+            <div class="card h-100 shadow-sm">
+              <img src="<%= blog.coverImageURL %>" class="card-img-top" alt="Blog Image" style="height: 180px; object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title text-truncate"><%= blog.title %></h5>
+                <div class="mt-auto">
+                  <a href="/blog/<%= blog._id %>" class="btn btn-sm btn-primary w-100 mt-2">View Blog</a>
+                </div>
+              </div>
+              <div class="card-footer">
+                <small>📅 Published on <%= blog.createdAt.toDateString() %></small>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p class="text-center text-light mt-4">No blogs published yet.</p>
+    <% } %>
+  </div>
+
+  <%- include('./partials/footer') %>
+  <%- include('./partials/script') %>
+  <style>
+  body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background-attachment: fixed;
+    background-size: cover;
+    min-height: 100vh;
+    color: #f8f9fa;
+  }
+
+  .author-card {
+    background: rgba(20, 33, 61, 0.9);
+    backdrop-filter: blur(8px);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.5);
+  }
+
+  .author-card img {
+    border-radius: 50%;
+    border: 3px solid #fff;
+    margin-bottom: 1rem;
+  }
+
+  .card {
+    background: #14213d;
+    color: #f8f9fa;
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.6);
+  }
+
+  .card-footer {
+    background: rgba(0, 0, 0, 0.2);
+    border-top: none;
+    color: #ffffff !important; /* ✅ Force text color to white */
+  }
+
+  .btn-custom {
+    border-radius: 20px;
+    padding: 6px 18px;
+  }
+</style>
+
+</body>
+</html>
